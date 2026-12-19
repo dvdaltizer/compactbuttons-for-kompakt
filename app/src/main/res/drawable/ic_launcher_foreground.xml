@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Kompakt's icon style: Mudita's tile outline, and inside it a volume rocker, + above and − below. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Mudita's tile: 2.3 units (3.4 px) line, radius 16, as checked on the phone. -->
+    <path android:strokeColor="#000000" android:strokeWidth="2.3"
+        android:pathData="M35.6,19.6 H72.4 A16,16 0 0 1 88.4,35.6 V72.4 A16,16 0 0 1 72.4,88.4 H35.6 A16,16 0 0 1 19.6,72.4 V35.6 A16,16 0 0 1 35.6,19.6 Z" />
+    <!-- The rocker, drawn on an 81 grid round (40.5, 40.5), centred on the tile at Mudita's glyph size. Lines are
+         2.3 / 0.68 so they come out at the tile's weight. -->
+    <group android:pivotX="40.5" android:pivotY="40.5" android:translateX="13.5" android:translateY="13.5"
+        android:scaleX="0.68" android:scaleY="0.68">
+        <path android:strokeColor="#000000"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:pathData="M40.5,15C44.918,15 48.5,18.582 48.5,23V58C48.5,62.418 44.918,66 40.5,66C36.082,66 32.5,62.418 32.5,58V23C32.5,18.582 36.082,15 40.5,15Z" />
+        <path android:strokeColor="#000000"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:pathData="M32.5,40.5H48.5M37.5,27.5H43.5M40.5,24.5V30.5M37.5,53.5H43.5" />
+    </group>
+</vector>

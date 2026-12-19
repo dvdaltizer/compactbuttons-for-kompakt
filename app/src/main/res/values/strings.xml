@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_description">Runs what you set for a double press, triple press or hold of the volume buttons or wired headphones. It looks at the screen only to press the flashlight and screen light buttons, or move the brightness slider, in Mudita\'s control panel, and to see whether the volume slider is showing. It reads no other text and sends nothing anywhere.</string>
+</resources>

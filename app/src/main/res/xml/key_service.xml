@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key events, sideways swipes for turning an e-reader's pages, and which app is in front (for the settings per app).
+     Window content only to find the flashlight and light buttons and the brightness slider in Mudita's control panel
+     (Panel.kt), and whether the volume slider is showing (KeyService.sliderShowing); no other text on screen is read. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows|flagReportViewIds"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="true"
+    android:notificationTimeout="0"
+    android:description="@string/service_description" />

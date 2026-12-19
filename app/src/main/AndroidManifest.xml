@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- A short buzz when a gesture runs (off unless chosen). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- "Call a number", asked for only when that's chosen. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <!-- Brightness up and down; granted by the user in Settings. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- Media3 asks for this for its own player; Buttons only sends commands to other apps' players and never goes online. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <!-- Lets the app list show, and open, anything in the launcher (package visibility, Android 11+). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- CompactCast, Books and White noise, for their players' own commands (skip, chapters, sleep). -->
+        <package android:name="app.kompakt.podcasts" />
+        <package android:name="app.kompakt.books" />
+        <package android:name="app.kompakt.whitenoise" />
+        <!-- Listening apps, suggested first for the headset button. -->
+        <intent>
+            <action android:name="android.intent.action.MEDIA_BUTTON" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Buttons"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Keys">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Sees the side buttons while the screen is on, and runs what each press is set to. -->
+        <service
+            android:name=".KeyService"
+            android:exported="false"
+            android:label="Buttons"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/key_service" />
+        </service>
+    </application>
+</manifest>
